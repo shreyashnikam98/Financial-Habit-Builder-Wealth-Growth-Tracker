@@ -12,8 +12,10 @@ import {
   Tooltip,
   CartesianGrid
 } from 'recharts';
-import { TrendingUp, Landmark, ShieldAlert, Plus, Trash2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { TrendingUp, Landmark, ShieldAlert, Plus, Trash2, ShieldCheck, ArrowRight, Layers, Sparkles } from 'lucide-react';
 import { toast } from 'react-toastify';
+import { Link } from 'react-router-dom';
+import FutureSelfSimulator from '../components/FutureSelfSimulator';
 
 const WealthPage = () => {
   const { user } = useContext(AuthContext);
@@ -112,12 +114,20 @@ const WealthPage = () => {
               </p>
             </div>
 
-            <button
-              onClick={() => setShowLoanModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-rose-400 font-bold text-xs hover:bg-slate-700 transition-all flex items-center gap-1.5"
-            >
-              <Plus className="w-4 h-4" /> Add Loan Liability
-            </button>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/debt-payoff"
+                className="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 font-bold text-xs hover:bg-rose-500/20 transition-all flex items-center gap-1.5"
+              >
+                <Layers className="w-4 h-4" /> Debt Payoff Planner
+              </Link>
+              <button
+                onClick={() => setShowLoanModal(true)}
+                className="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-rose-400 font-bold text-xs hover:bg-slate-700 transition-all flex items-center gap-1.5"
+              >
+                <Plus className="w-4 h-4" /> Add Loan Liability
+              </button>
+            </div>
           </div>
 
           {/* 1. Net Wealth Formula Breakdown Card Row */}
@@ -183,6 +193,19 @@ const WealthPage = () => {
               </ResponsiveContainer>
             </div>
           </div>
+
+          {/* Feature 4 — "Future Self" Wealth Projection Simulator */}
+          <FutureSelfSimulator
+            startingNetWealth={netWealth}
+            monthlyIncome={wealthData?.totalIncome || 85000}
+            defaultSavingsRate={
+              wealthData?.totalIncome > 0
+                ? Math.round((savings / wealthData.totalIncome) * 100)
+                : 25
+            }
+            defaultHabitScore={80}
+            currencySymbol={currencySymbol}
+          />
 
           {/* 3. Loan Liabilities Manager */}
           <div className="glass-card overflow-hidden">

@@ -33,6 +33,7 @@ const AppSidebar = () => {
     { label: 'Habits Builder', path: '/habits', icon: CheckSquare, badge: 'Core' },
     { label: 'Financial Goals', path: '/goals', icon: Target },
     { label: 'Wealth Tracker', path: '/wealth', icon: TrendingUp },
+    { label: 'Debt Payoff Planner', path: '/debt-payoff', icon: Layers, badge: 'New' },
     { label: 'Investments', path: '/investments', icon: LineChart },
     { label: 'Budget Planner', path: '/budget', icon: Landmark },
     { label: 'Reports & Analytics', path: '/reports', icon: PieChart },

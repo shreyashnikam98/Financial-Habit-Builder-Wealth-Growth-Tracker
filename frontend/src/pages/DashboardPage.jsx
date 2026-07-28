@@ -23,7 +23,10 @@ import {
   ArrowUpRight,
   ArrowDownRight,
   Flame,
-  Plus
+  Plus,
+  Sparkles,
+  RefreshCw,
+  BrainCircuit
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { Link } from 'react-router-dom';
@@ -38,6 +41,24 @@ const DashboardPage = () => {
   const [habits, setHabits] = useState([]);
   const [recentExpenses, setRecentExpenses] = useState([]);
   const [budgets, setBudgets] = useState([]);
+  const [insight, setInsight] = useState(null);
+  const [insightLoading, setInsightLoading] = useState(false);
+
+  const fetchMonthlyInsight = async (force = false) => {
+    setInsightLoading(true);
+    try {
+      const { data } = await axiosClient.post(`/insights/monthly${force ? '?force=true' : ''}`);
+      setInsight(data);
+      if (force) {
+        toast.success('Monthly insight updated!');
+      }
+    } catch (err) {
+      console.error('Error fetching insight:', err);
+      setInsight({ error: true, narrativeText: 'Insight unavailable right now — check back later' });
+    } finally {
+      setInsightLoading(false);
+    }
+  };
 
   const fetchData = async () => {
     setLoading(true);
@@ -55,6 +76,7 @@ const DashboardPage = () => {
       setHabits(hRes.data);
       setRecentExpenses(eRes.data.slice(0, 5));
       setBudgets(bRes.data);
+      fetchMonthlyInsight(false);
     } catch (err) {
       console.error('Error fetching dashboard data:', err);
       toast.error('Failed to load dashboard data');
@@ -283,6 +305,39 @@ const DashboardPage = () => {
                     style={{ width: `${avgHabitScore}%` }}
                   />
                 </div>
+              </div>
+
+              {/* Feature 1 — Your Monthly Insight AI Card */}
+              <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 p-4 rounded-xl border border-emerald-500/30 space-y-3 relative shadow-lg">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-emerald-400" />
+                    <h4 className="text-xs font-extrabold text-white tracking-wide uppercase">Your Monthly Insight</h4>
+                  </div>
+                  <button
+                    onClick={() => fetchMonthlyInsight(true)}
+                    disabled={insightLoading}
+                    title="Refresh Insight"
+                    className="p-1 text-slate-400 hover:text-emerald-400 hover:bg-slate-800 rounded transition-colors disabled:opacity-50"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${insightLoading ? 'animate-spin text-emerald-400' : ''}`} />
+                  </button>
+                </div>
+
+                {insightLoading ? (
+                  /* Loading Skeleton */
+                  <div className="space-y-2 py-1 animate-pulse">
+                    <div className="h-3 bg-slate-800 rounded w-full" />
+                    <div className="h-3 bg-slate-800 rounded w-5/6" />
+                    <div className="h-3 bg-slate-800 rounded w-4/6" />
+                  </div>
+                ) : insight?.error ? (
+                  <p className="text-xs text-rose-300 italic">{insight.narrativeText}</p>
+                ) : (
+                  <p className="text-xs text-slate-300 leading-relaxed font-normal">
+                    {insight?.narrativeText || 'Analyzing monthly income, expenses, and habits to build your personalized narrative...'}
+                  </p>
+                )}
               </div>
             </div>
           </div>

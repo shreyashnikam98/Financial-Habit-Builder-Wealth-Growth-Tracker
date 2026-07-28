@@ -178,10 +178,21 @@ const HabitPage = () => {
 
                       {/* Right Stats Badges */}
                       <div className="flex items-center gap-4">
-                        {/* Streak Badge */}
-                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
-                          <Flame className="w-4 h-4 fill-amber-400" />
-                          <span>{streak} Day Streak</span>
+                        {/* Streak Badge & Milestone Badge */}
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold">
+                            <Flame className="w-4 h-4 fill-amber-400 animate-pulse" />
+                            <span>{streak} Day Streak</span>
+                          </div>
+
+                          {streak >= 7 && (
+                            <div
+                              title="Streak Milestone unlocked!"
+                              className="px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-500/20 to-rose-500/20 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold flex items-center gap-1 shadow-sm"
+                            >
+                              🔥 {streak >= 30 ? '30d Master' : streak >= 15 ? '15d Legend' : '7d Milestone'}
+                            </div>
+                          )}
                         </div>
 
                         {/* Score Badge */}

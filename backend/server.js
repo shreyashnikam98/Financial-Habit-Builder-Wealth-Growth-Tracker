@@ -23,6 +23,7 @@ const wealthRoutes = require('./routes/wealthRoutes');
 const budgetRoutes = require('./routes/budgetRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
+const insightRoutes = require('./routes/insightRoutes');
 const seedDatabase = require('./seed');
 
 app.use('/api/auth', authRoutes);
@@ -35,6 +36,7 @@ app.use('/api/wealth', wealthRoutes);
 app.use('/api/budgets', budgetRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/insights', insightRoutes);
 
 // Demo seed trigger route
 app.post('/api/seed', async (req, res) => {

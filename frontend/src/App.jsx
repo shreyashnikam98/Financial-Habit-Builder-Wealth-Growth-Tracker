@@ -22,6 +22,7 @@ import BudgetPage from './pages/BudgetPage';
 import ReportPage from './pages/ReportPage';
 import NotificationPage from './pages/NotificationPage';
 import ProfilePage from './pages/ProfilePage';
+import DebtPayoffPage from './pages/DebtPayoffPage';
 
 // Protected Route Guard
 const ProtectedRoute = ({ children }) => {
@@ -52,6 +53,7 @@ function App() {
         <Route path="/habits" element={<ProtectedRoute><HabitPage /></ProtectedRoute>} />
         <Route path="/goals" element={<ProtectedRoute><GoalPage /></ProtectedRoute>} />
         <Route path="/wealth" element={<ProtectedRoute><WealthPage /></ProtectedRoute>} />
+        <Route path="/debt-payoff" element={<ProtectedRoute><DebtPayoffPage /></ProtectedRoute>} />
         <Route path="/investments" element={<ProtectedRoute><InvestmentPage /></ProtectedRoute>} />
         <Route path="/budget" element={<ProtectedRoute><BudgetPage /></ProtectedRoute>} />
         <Route path="/reports" element={<ProtectedRoute><ReportPage /></ProtectedRoute>} />

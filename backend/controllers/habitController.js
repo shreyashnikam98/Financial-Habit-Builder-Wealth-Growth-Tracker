@@ -1,4 +1,5 @@
 const Habit = require('../models/Habit');
+const Notification = require('../models/Notification');
 
 // Helper to calculate habit completion score & streak
 const calculateHabitMetrics = (completionLog = []) => {
@@ -97,7 +98,38 @@ const toggleHabitDate = async (req, res) => {
     }
 
     const metrics = calculateHabitMetrics(habit.completionLog);
+    const oldStreak = habit.streak;
     habit.streak = metrics.streak;
+
+    // Detect streak milestones: 7, 15, or 30 days
+    const milestoneDays = [7, 15, 30];
+    const hitMilestone = milestoneDays.find((m) => metrics.streak >= m && oldStreak < m);
+
+    if (hitMilestone) {
+      const suggestedAmount = hitMilestone === 7 ? 500 : hitMilestone === 15 ? 1000 : 2000;
+      // Check if notification already created for this habit and milestone
+      const existingNudge = await Notification.findOne({
+        userId: req.user._id,
+        type: 'streak_nudge',
+        'actionableData.habitId': habit._id,
+        'actionableData.streakCount': hitMilestone
+      });
+
+      if (!existingNudge) {
+        await Notification.create({
+          userId: req.user._id,
+          type: 'streak_nudge',
+          message: `🔥 Streak Milestone! You've completed "${habit.habitName}" for ${hitMilestone} consecutive days! Want to auto-allocate ₹${suggestedAmount.toLocaleString()} into your investments?`,
+          actionableData: {
+            habitId: habit._id,
+            habitName: habit.habitName,
+            streakCount: hitMilestone,
+            suggestedAmount,
+            status: 'pending'
+          }
+        });
+      }
+    }
 
     await habit.save();
 
